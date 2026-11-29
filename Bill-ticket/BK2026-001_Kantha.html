@@ -963,6 +963,122 @@
     .page-footer strong {
       color: var(--brand-navy);
     }
+
+    /* Responsive Screen Layout (Desktop A4 & Print preserved) */
+    @media screen and (max-width: 850px) {
+      body {
+        font-size: 9.5pt;
+      }
+
+      .screen-toolbar {
+        padding: 10px 14px;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .sheets-wrapper {
+        padding: 14px 10px 28px;
+        gap: 16px;
+      }
+
+      .sheet-page {
+        width: 100%;
+        height: auto;
+        padding: 20px 15px 16px;
+        overflow: visible;
+        border-radius: 8px;
+      }
+
+      .header-container {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .doc-meta {
+        text-align: left;
+        width: 100%;
+      }
+
+      .doc-meta-table {
+        margin-left: 0;
+      }
+
+      .doc-meta-table td {
+        padding: 1.5px 10px 1.5px 0;
+      }
+
+      .doc-meta-table td.label,
+      .doc-meta-table td.value {
+        text-align: left;
+      }
+
+      .parties-box,
+      .audit-grid,
+      .comparison-grid,
+      .terms-grid,
+      .signature-container {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .party-card,
+      .audit-column,
+      .terms-card,
+      .bank-box {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .audit-column.done {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .section-title {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+      }
+
+      .commercial-note {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+
+      table.cost-table,
+      .package-summary-table,
+      .milestone-table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .page-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        margin-top: 16px;
+      }
+    }
+
+    @media screen and (max-width: 560px) {
+      .toolbar-actions {
+        width: 100%;
+      }
+
+      .btn-print {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .audit-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+    }
   </style>
 </head>
 
