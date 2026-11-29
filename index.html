@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Unocode Developers — Official Client Billing, Project Quotations & Invoice Portal">
+  <title>Billing &amp; Quotation Portal — Unocode Developers</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+    :root {
+      --navy: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-400: #94a3b8;
+      --teal: #0f766e;
+      --teal-dark: #115e59;
+      --teal-bright: #14b8a6;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--slate-700);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Accent Stripe */
+    .top-stripe {
+      height: 4px;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--teal) 60%, var(--teal-bright) 100%);
+    }
+
+    /* Navbar */
+    .navbar {
+      background: var(--navy);
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border: 1px solid #334155;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .brand-text h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+
+    .brand-text span {
+      font-size: 0.78rem;
+      color: #5eead4;
+      font-weight: 600;
+      display: block;
+    }
+
+    .nav-contact {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      flex-wrap: wrap;
+    }
+
+    .nav-contact a {
+      color: #e2e8f0;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-contact a:hover {
+      background: rgba(20, 184, 166, 0.18);
+      border-color: rgba(94, 234, 212, 0.4);
+      color: #ffffff;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(160deg, var(--navy) 0%, #16243b 65%, #134e4a 100%);
+      color: #ffffff;
+      padding: 36px 0 44px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(20, 184, 166, 0.15);
+      border: 1px solid rgba(94, 234, 212, 0.3);
+      color: #5eead4;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+
+    .hero h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 0.94rem;
+      max-width: 560px;
+    }
+
+    /* Quick Ticket Lookup Box */
+    .lookup-card {
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .lookup-card label {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 8px;
+    }
+
+    .lookup-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .lookup-input {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(15, 23, 42, 0.7);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .lookup-input::placeholder {
+      color: #94a3b8;
+    }
+
+    .lookup-input:focus {
+      border-color: var(--teal-bright);
+    }
+
+    .btn-primary {
+      background: var(--teal-bright);
+      color: #042f2e;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      background: #2dd4bf;
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .lookup-hint {
+      margin-top: 8px;
+      font-size: 0.76rem;
+      color: #94a3b8;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lookup-error {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: #fca5a5;
+      display: none;
+    }
+
+    /* Main Content */
+    main {
+      flex: 1;
+      padding: 28px 0 44px;
+    }
+
+    /* Stats Row */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .stat-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--slate-500);
+      margin-bottom: 4px;
+    }
+
+    .stat-val {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .stat-sub {
+      font-size: 0.75rem;
+      color: var(--slate-500);
+      margin-top: 2px;
+    }
+
+    /* Controls Toolbar */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .section-heading {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .count-chip {
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      border: 1px solid var(--teal-border);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .filter-controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      padding: 8px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      background: var(--surface);
+      color: var(--navy);
+      min-width: 230px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--teal);
+    }
+
+    .status-tabs {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--slate-500);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    /* Bill Ticket Cards */
+    .tickets-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .ticket-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--teal);
+      border-radius: 10px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      display: grid;
+      grid-template-columns: 1.5fr 1fr auto;
+      gap: 20px;
+      align-items: center;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .ticket-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    .ticket-top {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .ticket-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--navy);
+      color: #ffffff;
+      padding: 3px 9px;
+      border-radius: 5px;
+      letter-spacing: 0.4px;
+    }
+
+    .status-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .status-badge.active {
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      border: 1px solid var(--teal-border);
+    }
+
+    .status-badge.paid {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #bbf7d0;
+    }
+
+    .ticket-client {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 3px;
+    }
+
+    .ticket-desc {
+      font-size: 0.84rem;
+      color: var(--slate-500);
+      margin-bottom: 8px;
+    }
+
+    .ticket-meta {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--slate-500);
+    }
+
+    .ticket-meta strong {
+      color: var(--slate-700);
+    }
+
+    .ticket-pricing {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 14px;
+    }
+
+    .pricing-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--slate-500);
+      margin-bottom: 3px;
+    }
+
+    .pricing-range {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+    }
+
+    .pricing-sub {
+      font-size: 0.74rem;
+      color: var(--slate-500);
+      margin-top: 2px;
+    }
+
+    .ticket-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 170px;
+    }
+
+    .btn-open {
+      background: var(--navy);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-open:hover {
+      background: var(--teal);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--navy);
+      border: 1px solid var(--border-strong);
+      text-decoration: none;
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #f8fafc;
+      border-color: var(--navy);
+    }
+
+    /* Info Grid (Payment + Verification) */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .info-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    .info-panel h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kv-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    .kv-table td {
+      padding: 4.5px 0;
+    }
+
+    .kv-table td.k {
+      color: var(--slate-500);
+      font-weight: 600;
+      width: 40%;
+    }
+
+    .kv-table td.v {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: 10px;
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--slate-500);
+      font-size: 0.9rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: #94a3b8;
+      padding: 18px 0;
+      font-size: 0.78rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    footer strong {
+      color: #f8fafc;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .ticket-card {
+        grid-template-columns: 1fr;
+      }
+      .ticket-actions {
+        flex-direction: row;
+      }
+      .ticket-actions > * {
+        flex: 1;
+      }
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .lookup-form {
+        flex-direction: column;
+      }
+      .ticket-actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-stripe"></div>
+
+  <!-- Header / Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand">
+        <div class="logo-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M8 7L3 12L8 17" stroke="#5EEAD4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M16 7L21 12L16 17" stroke="#5EEAD4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M13.5 5L10.5 19" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Unocode Developers</h1>
+          <span>Client Billing &amp; Quotation Portal</span>
+        </div>
+      </a>
+
+      <div class="nav-contact">
+        <a href="tel:+918072224577">+91 80722 24577</a>
+        <a href="mailto:bavankumar2002@gmail.com">bavankumar2002@gmail.com</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero & Quick Ticket Lookup -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-pill">Verified Commercial Documents</div>
+        <h2>Project Quotations, Invoices &amp; Milestones</h2>
+        <p>Access official itemized project bills, infrastructure plans, and payment schedules issued by Unocode Developers. View online or export directly to A4 PDF.</p>
+      </div>
+
+      <div class="lookup-card">
+        <label for="ticketCodeInput">Quick Open by Bill / Ticket No.</label>
+        <form class="lookup-form" id="ticketLookupForm">
+          <input
+            type="text"
+            id="ticketCodeInput"
+            class="lookup-input"
+            placeholder="e.g., BK2026-001"
+            autocomplete="off"
+          >
+          <button type="submit" class="btn-primary">Open Bill</button>
+        </form>
+        <div class="lookup-hint">
+          <span>Active sample: <strong>BK2026-001</strong></span>
+          <span>A4 Print-Ready</span>
+        </div>
+        <div class="lookup-error" id="lookupError">No bill found matching that ticket number. Try BK2026-001.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main>
+    <div class="container">
+
+      <!-- Summary KPIs -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Bill Tickets</div>
+          <div class="stat-val" id="statTotalCount">1</div>
+          <div class="stat-sub">Hosted in Bill-ticket registry</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Active Quotations</div>
+          <div class="stat-val" id="statActiveCount">1</div>
+          <div class="stat-sub">Open for client confirmation</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Billing Currency</div>
+          <div class="stat-val">INR (₹)</div>
+          <div class="stat-sub">18% GST itemized on infra</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Support Region</div>
+          <div class="stat-val">Tamil Nadu</div>
+          <div class="stat-sub">Full-Stack Web &amp; Cloud</div>
+        </div>
+      </div>
+
+      <!-- Directory Header & Filters -->
+      <div class="section-header">
+        <div class="section-heading">
+          <span>Issued Quotations &amp; Bills</span>
+          <span class="count-chip" id="visibleCountChip">1 Document</span>
+        </div>
+
+        <div class="filter-controls">
+          <input
+            type="search"
+            id="searchInput"
+            class="search-box"
+            placeholder="Search ticket ID, client, or project..."
+            aria-label="Search quotations and bills"
+          >
+          <div class="status-tabs" role="tablist" aria-label="Filter by bill status">
+            <button type="button" class="tab-btn active" data-filter="all">All</button>
+            <button type="button" class="tab-btn" data-filter="active">Active</button>
+            <button type="button" class="tab-btn" data-filter="paid">Paid</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bill Cards Container -->
+      <div class="tickets-list" id="ticketsList"></div>
+
+      <!-- Official Remittance & Portal Verification -->
+      <div class="info-grid">
+        <div class="info-panel">
+          <h3>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            Official Remittance &amp; UPI Details
+          </h3>
+          <table class="kv-table">
+            <tr>
+              <td class="k">Beneficiary Name</td>
+              <td class="v">Unocode Developers</td>
+            </tr>
+            <tr>
+              <td class="k">Bank Name</td>
+              <td class="v">HDFC Bank Ltd (Current Account)</td>
+            </tr>
+            <tr>
+              <td class="k">Account Number</td>
+              <td class="v">5020 0081 2948 11</td>
+            </tr>
+            <tr>
+              <td class="k">IFSC Code</td>
+              <td class="v">HDFC0001248</td>
+            </tr>
+            <tr>
+              <td class="k">UPI ID / GPay</td>
+              <td class="v">bavankumar2002@okaxis</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="info-panel">
+          <h3>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Service Provider Verification
+          </h3>
+          <table class="kv-table">
+            <tr>
+              <td class="k">Agency</td>
+              <td class="v">Unocode Developers</td>
+            </tr>
+            <tr>
+              <td class="k">Core Stack</td>
+              <td class="v">PHP 8.2, MySQL PDO, Razorpay API, cPanel/VPS</td>
+            </tr>
+            <tr>
+              <td class="k">Location</td>
+              <td class="v">Tamil Nadu, India</td>
+            </tr>
+            <tr>
+              <td class="k">Phone / WhatsApp</td>
+              <td class="v">+91 80722 24577</td>
+            </tr>
+            <tr>
+              <td class="k">Official Email</td>
+              <td class="v">bavankumar2002@gmail.com</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span><strong>Unocode Developers</strong> • Official Client Billing &amp; Quotation Portal</span>
+      <span>Hosted Static Registry • Direct A4 PDF Print Support</span>
+    </div>
+  </footer>
+
+  <script>
+    // Registry of hosted bill documents inside ./Bill-ticket/
+    // Add new client quotations/bills here to publish them on the portal.
+    const BILL_TICKETS = [
+      {
+        id: "BK2026-001",
+        status: "active",
+        statusLabel: "Active Quotation",
+        client: "Kantha Traditional Rice & Millets",
+        project: "Traditional Rice, Millet & Poha E-Commerce Store (Phase 2 Launch)",
+        issueDate: "November 28, 2026",
+        validUntil: "December 28, 2026",
+        priceRange: "₹11,185.66 – ₹23,750.74",
+        priceNote: "1-Yr / 2-Yr / 3-Yr Deluxe Hosting + Domain + Razorpay",
+        file: "./Bill-ticket/BK2026-001_Kantha.html"
+      }
+    ];
+
+    const ticketsListEl = document.getElementById("ticketsList");
+    const searchInputEl = document.getElementById("searchInput");
+    const visibleCountChipEl = document.getElementById("visibleCountChip");
+    const statTotalCountEl = document.getElementById("statTotalCount");
+    const statActiveCountEl = document.getElementById("statActiveCount");
+    const lookupFormEl = document.getElementById("ticketLookupForm");
+    const ticketCodeInputEl = document.getElementById("ticketCodeInput");
+    const lookupErrorEl = document.getElementById("lookupError");
+    const tabButtons = document.querySelectorAll(".tab-btn");
+
+    let currentFilter = "all";
+
+    statTotalCountEl.textContent = BILL_TICKETS.length;
+    statActiveCountEl.textContent = BILL_TICKETS.filter((t) => t.status === "active").length;
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderTickets() {
+      const query = searchInputEl.value.trim().toLowerCase();
+      const filtered = BILL_TICKETS.filter((item) => {
+        const matchesStatus = currentFilter === "all" || item.status === currentFilter;
+        const matchesQuery =
+          !query ||
+          item.id.toLowerCase().includes(query) ||
+          item.client.toLowerCase().includes(query) ||
+          item.project.toLowerCase().includes(query);
+        return matchesStatus && matchesQuery;
+      });
+
+      visibleCountChipEl.textContent = `${filtered.length} Document${filtered.length === 1 ? "" : "s"}`;
+
+      if (filtered.length === 0) {
+        ticketsListEl.innerHTML = `
+          <div class="empty-state">
+            No quotations or bills match your current filter. Clear search or select <strong>All</strong>.
+          </div>
+        `;
+        return;
+      }
+
+      ticketsListEl.innerHTML = filtered
+        .map(
+          (item) => `
+          <article class="ticket-card">
+            <div>
+              <div class="ticket-top">
+                <span class="ticket-id">${escapeHtml(item.id)}</span>
+                <span class="status-badge ${escapeHtml(item.status)}">${escapeHtml(item.statusLabel)}</span>
+              </div>
+              <div class="ticket-client">${escapeHtml(item.client)}</div>
+              <div class="ticket-desc">${escapeHtml(item.project)}</div>
+              <div class="ticket-meta">
+                <span>Issued: <strong>${escapeHtml(item.issueDate)}</strong></span>
+                <span>Valid Until: <strong>${escapeHtml(item.validUntil)}</strong></span>
+              </div>
+            </div>
+
+            <div class="ticket-pricing">
+              <div class="pricing-label">Package Options (All-Inclusive)</div>
+              <div class="pricing-range">${escapeHtml(item.priceRange)}</div>
+              <div class="pricing-sub">${escapeHtml(item.priceNote)}</div>
+            </div>
+
+            <div class="ticket-actions">
+              <a class="btn-open" href="${escapeHtml(item.file)}">
+                Open Quotation &rarr;
+              </a>
+              <a class="btn-secondary" href="${escapeHtml(item.file)}" target="_blank" rel="noopener">
+                Open in New Tab
+              </a>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    searchInputEl.addEventListener("input", renderTickets);
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderTickets();
+      });
+    });
+
+    lookupFormEl.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const code = ticketCodeInputEl.value.trim().toLowerCase();
+      const match = BILL_TICKETS.find((t) => t.id.toLowerCase() === code);
+      if (match) {
+        lookupErrorEl.style.display = "none";
+        window.location.href = match.file;
+      } else {
+        lookupErrorEl.style.display = "block";
+      }
+    });
+
+    ticketCodeInputEl.addEventListener("input", () => {
+      lookupErrorEl.style.display = "none";
+    });
+
+    renderTickets();
+  </script>
+</body>
+</html>

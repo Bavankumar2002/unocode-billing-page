@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Official Quotation & Project Bill — Unocode Developers | Kantha Traditional Rice & Millets</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+    :root {
+      --brand-navy: #0f172a;
+      --brand-slate: #1e293b;
+      --brand-accent: #0f766e;
+      --brand-accent-dark: #115e59;
+      --brand-accent-soft: #f0fdfa;
+      --brand-accent-border: #99f6e4;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --success-border: #bbf7d0;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --surface: #ffffff;
+      --surface-muted: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-body);
+      background-color: #e2e8f0;
+      font-size: 8.4pt;
+      line-height: 1.4;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Screen Toolbar (Hidden in Print) */
+    .screen-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(8px);
+      color: #f8fafc;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.25);
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .toolbar-badge {
+      background: rgba(20, 184, 166, 0.2);
+      color: #5eead4;
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+    }
+
+    .toolbar-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+
+    .toolbar-sub {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-print {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #0d9488;
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 7px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-print:hover {
+      background: #0f766e;
+    }
+
+    .btn-print:active {
+      transform: translateY(1px);
+    }
+
+    /* A4 Sheet Layout */
+    .sheets-wrapper {
+      padding: 24px 0 40px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .sheet-page {
+      width: 210mm;
+      height: 296.5mm;
+      background: var(--surface);
+      padding: 11mm 13mm 9mm 13mm;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.14);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .screen-toolbar {
+        display: none !important;
+      }
+
+      .sheets-wrapper {
+        padding: 0;
+        gap: 0;
+        display: block;
+      }
+
+      .sheet-page {
+        width: 210mm;
+        height: 296.5mm;
+        box-shadow: none;
+        border-radius: 0;
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .sheet-page:last-child {
+        page-break-after: avoid;
+        break-after: avoid;
+      }
+    }
+
+    /* Top Accent Bar */
+    .top-stripe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--brand-navy) 0%, var(--brand-accent) 65%, #14b8a6 100%);
+    }
+
+    /* Header */
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid var(--border-strong);
+      margin-bottom: 11px;
+    }
+
+    .header-container.compact {
+      padding-bottom: 8px;
+      margin-bottom: 11px;
+    }
+
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--brand-navy) 0%, #1e293b 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid #334155;
+    }
+
+    .header-container.compact .logo-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+    }
+
+    .brand-info h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14.5pt;
+      font-weight: 800;
+      color: var(--brand-navy);
+      letter-spacing: -0.4px;
+      line-height: 1.1;
+    }
+
+    .header-container.compact .brand-info h1 {
+      font-size: 12pt;
+    }
+
+    .brand-info .brand-sub {
+      font-size: 7.7pt;
+      color: var(--brand-accent);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .brand-info .brand-meta-line {
+      font-size: 7pt;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .doc-meta {
+      text-align: right;
+    }
+
+    .doc-badge {
+      display: inline-block;
+      background: var(--brand-navy);
+      color: #ffffff;
+      font-size: 6.7pt;
+      font-weight: 700;
+      padding: 2.5px 8px;
+      border-radius: 4px;
+      margin-bottom: 3px;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+    }
+
+    .doc-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11.5pt;
+      font-weight: 800;
+      color: var(--brand-navy);
+      margin-bottom: 2px;
+    }
+
+    .doc-meta-table {
+      font-size: 7.5pt;
+      color: var(--text-muted);
+      margin-left: auto;
+      border-collapse: collapse;
+    }
+
+    .doc-meta-table td {
+      padding: 0.5px 0 0.5px 8px;
+    }
+
+    .doc-meta-table td.label {
+      text-align: right;
+      font-weight: 500;
+    }
+
+    .doc-meta-table td.value {
+      text-align: right;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* Parties Info Grid */
+    .parties-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 11px;
+    }
+
+    .party-card {
+      padding: 9px 11px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+    }
+
+    .party-card.provider {
+      border-top: 2.5px solid var(--brand-navy);
+    }
+
+    .party-card.client {
+      border-top: 2.5px solid var(--brand-accent);
+    }
+
+    .party-card h4 {
+      font-size: 6.8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.6px;
+      margin-bottom: 3px;
+    }
+
+    .party-card .party-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9.2pt;
+      font-weight: 800;
+      color: var(--brand-navy);
+      margin-bottom: 3px;
+    }
+
+    .party-details {
+      font-size: 7.4pt;
+      color: var(--text-body);
+      line-height: 1.42;
+    }
+
+    .party-details span.k {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Project Audit Banner */
+    .audit-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .audit-header {
+      background: var(--brand-navy);
+      color: #ffffff;
+      padding: 6px 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .audit-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 8.4pt;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .status-pill {
+      background: #14b8a6;
+      color: #042f2e;
+      font-size: 6.8pt;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .audit-progress-bar {
+      height: 3px;
+      background: #e2e8f0;
+      width: 100%;
+    }
+
+    .audit-progress-fill {
+      height: 100%;
+      width: 50%;
+      background: linear-gradient(90deg, #0d9488, #14b8a6);
+    }
+
+    .audit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    .audit-column {
+      padding: 8px 11px;
+      font-size: 7.35pt;
+    }
+
+    .audit-column.done {
+      background: #f8fafc;
+      border-right: 1px solid var(--border);
+    }
+
+    .audit-column.remaining {
+      background: #ffffff;
+    }
+
+    .audit-col-head {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 700;
+      font-size: 7.5pt;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .audit-column.done .audit-col-head {
+      color: var(--success);
+    }
+
+    .audit-column.remaining .audit-col-head {
+      color: var(--warn);
+    }
+
+    .audit-column ul {
+      list-style: none;
+    }
+
+    .audit-column ul li {
+      position: relative;
+      padding-left: 14px;
+      margin-bottom: 3.5px;
+      line-height: 1.32;
+      color: var(--text-body);
+    }
+
+    .audit-column ul li:last-child {
+      margin-bottom: 0;
+    }
+
+    .audit-column.done ul li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--success);
+      font-weight: 800;
+    }
+
+    .audit-column.remaining ul li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--warn);
+      font-weight: 800;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 7pt;
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 0.5px 3.5px;
+      border-radius: 3px;
+    }
+
+    /* Section Titles */
+    .section-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9.4pt;
+      font-weight: 800;
+      color: var(--brand-navy);
+      margin: 4px 0 6px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-title-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .section-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 17px;
+      height: 17px;
+      border-radius: 4px;
+      background: var(--brand-navy);
+      color: #ffffff;
+      font-size: 7pt;
+      font-weight: 800;
+    }
+
+    .section-note {
+      font-family: 'Inter', sans-serif;
+      font-size: 7pt;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Standard Cost Tables */
+    table.cost-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 11px;
+      font-size: 7.7pt;
+      border: 1px solid var(--border);
+    }
+
+    table.cost-table th {
+      background: #f1f5f9;
+      color: var(--brand-navy);
+      font-weight: 700;
+      text-align: left;
+      padding: 6px 8px;
+      border-bottom: 1.5px solid var(--border-strong);
+      font-size: 7pt;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    table.cost-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    table.cost-table tbody tr:nth-child(even) td {
+      background-color: #fafbfc;
+    }
+
+    table.cost-table td.item-title {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .item-title-inline {
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 7.8pt;
+    }
+
+    .item-sub {
+      font-size: 7pt;
+      color: var(--text-muted);
+      margin-top: 1.5px;
+      line-height: 1.3;
+    }
+
+    .text-right {
+      text-align: right !important;
+    }
+
+    .text-center {
+      text-align: center !important;
+    }
+
+    td.amount {
+      font-weight: 700;
+      color: var(--brand-navy);
+      white-space: nowrap;
+    }
+
+    tr.subtotal-row td {
+      background: var(--brand-accent-soft) !important;
+      border-top: 1.5px solid var(--brand-accent);
+      border-bottom: none;
+      padding: 7px 8px;
+    }
+
+    .badge-rec {
+      display: inline-block;
+      background: var(--brand-accent);
+      color: #ffffff;
+      font-size: 6pt;
+      font-weight: 800;
+      padding: 1.5px 5px;
+      border-radius: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    /* Scope Summary Callout on Page 1 */
+    .commercial-note {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--brand-accent);
+      border-radius: 5px;
+      padding: 7px 10px;
+      font-size: 7.3pt;
+      color: var(--text-body);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .commercial-note strong {
+      color: var(--brand-navy);
+    }
+
+    /* Hosting Comparison Cards */
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .plan-card {
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 9px 10px;
+      background: var(--surface);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .plan-card.highlight {
+      border: 1.5px solid var(--brand-accent);
+      background: var(--brand-accent-soft);
+    }
+
+    .plan-tag {
+      position: absolute;
+      top: -8px;
+      right: 10px;
+      background: var(--brand-accent);
+      color: #ffffff;
+      font-size: 6.1pt;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .plan-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 8.6pt;
+      font-weight: 800;
+      color: var(--brand-navy);
+      margin-bottom: 2px;
+    }
+
+    .plan-price {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11.2pt;
+      font-weight: 800;
+      color: var(--brand-navy);
+      line-height: 1.2;
+    }
+
+    .plan-card.highlight .plan-price {
+      color: var(--brand-accent-dark);
+    }
+
+    .plan-price span {
+      font-family: 'Inter', sans-serif;
+      font-size: 6.9pt;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .plan-rate-sub {
+      font-size: 6.9pt;
+      color: var(--text-muted);
+      margin-top: 1px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .plan-card.highlight .plan-rate-sub {
+      color: var(--brand-accent-dark);
+      font-weight: 600;
+      border-bottom-color: var(--brand-accent-border);
+    }
+
+    .plan-features {
+      font-size: 7pt;
+      color: var(--text-body);
+      list-style: none;
+      margin-top: 5px;
+    }
+
+    .plan-features li {
+      position: relative;
+      padding-left: 11px;
+      margin-bottom: 2.5px;
+      line-height: 1.28;
+    }
+
+    .plan-features li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--brand-accent);
+      font-weight: 800;
+      font-size: 6.8pt;
+    }
+
+    .plan-term-pill {
+      margin-top: 6px;
+      font-weight: 700;
+      font-size: 6.9pt;
+      text-align: center;
+      color: var(--text-body);
+      background: #f1f5f9;
+      padding: 3.5px;
+      border-radius: 4px;
+    }
+
+    .plan-card.highlight .plan-term-pill {
+      color: var(--brand-accent-dark);
+      background: #ccfbf1;
+      font-weight: 800;
+    }
+
+    /* Consolidated Summary Table */
+    .package-summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 11px;
+      border: 1px solid var(--border-strong);
+    }
+
+    .package-summary-table th {
+      background: var(--brand-navy);
+      color: #ffffff;
+      padding: 7px 9px;
+      font-size: 7.4pt;
+      font-weight: 700;
+      text-align: left;
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .package-summary-table th:last-child {
+      background: var(--brand-accent-dark);
+      border-right: none;
+    }
+
+    .package-summary-table td {
+      padding: 6.5px 9px;
+      font-size: 7.6pt;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .package-summary-table td:last-child {
+      border-right: none;
+    }
+
+    .package-summary-table tr.total-row td {
+      background: #f1f5f9;
+      font-weight: 800;
+      font-size: 8.8pt;
+      border-top: 2px solid var(--brand-navy);
+      color: var(--brand-navy);
+    }
+
+    .package-summary-table tr.total-row td:last-child {
+      background: #ccfbf1;
+      color: var(--brand-accent-dark);
+      font-size: 9.4pt;
+    }
+
+    .package-summary-table tr.savings-row td {
+      background: #f8fafc;
+      font-size: 7.2pt;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .package-summary-table tr.savings-row td:last-child {
+      color: var(--success);
+      font-weight: 700;
+      background: var(--success-bg);
+    }
+
+    /* Milestone Split Matrix */
+    .milestone-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      font-size: 7.3pt;
+    }
+
+    .milestone-table th {
+      background: #f1f5f9;
+      color: var(--brand-navy);
+      font-weight: 700;
+      padding: 5px 8px;
+      text-align: left;
+      border-bottom: 1.5px solid var(--border-strong);
+      font-size: 6.9pt;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .milestone-table td {
+      padding: 5px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Terms & Bank Grid */
+    .terms-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .terms-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      background: var(--surface-muted);
+      font-size: 7.1pt;
+      color: var(--text-body);
+    }
+
+    .terms-card h5 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 7.4pt;
+      font-weight: 800;
+      color: var(--brand-navy);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .terms-card ul {
+      padding-left: 13px;
+    }
+
+    .terms-card li {
+      margin-bottom: 2.5px;
+      line-height: 1.32;
+    }
+
+    .bank-box {
+      border: 1.5px solid var(--brand-navy);
+      border-radius: 6px;
+      padding: 8px 10px;
+      background: #ffffff;
+      font-size: 7.2pt;
+    }
+
+    .bank-box h5 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 7.4pt;
+      font-weight: 800;
+      color: var(--brand-navy);
+      margin-bottom: 5px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--border);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .bank-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7.2pt;
+    }
+
+    .bank-table td {
+      padding: 1.8px 0;
+    }
+
+    .bank-table td.label {
+      color: var(--text-muted);
+      font-weight: 600;
+      width: 38%;
+    }
+
+    .bank-table td.val {
+      color: var(--brand-navy);
+      font-weight: 700;
+    }
+
+    /* Signatures */
+    .signature-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: auto;
+      padding-top: 8px;
+      margin-bottom: 14px;
+    }
+
+    .sig-block {
+      border-top: 1px dashed var(--border-strong);
+      padding-top: 6px;
+    }
+
+    .sig-space {
+      height: 24px;
+      border-bottom: 1px solid #94a3b8;
+      margin-bottom: 4px;
+    }
+
+    .sig-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 8pt;
+      font-weight: 800;
+      color: var(--brand-navy);
+    }
+
+    .sig-title {
+      font-size: 6.9pt;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    .page-footer {
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 6.8pt;
+      color: var(--text-muted);
+    }
+
+    .signature-container+.page-footer {
+      margin-top: 0;
+    }
+
+    .page-footer strong {
+      color: var(--brand-navy);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Non-printing Action Bar -->
+  <div class="screen-toolbar">
+    <div class="toolbar-left">
+      <span class="toolbar-badge">BK2026-001</span>
+      <div>
+        <div class="toolbar-title">Unocode Developers — Official Quotation &amp; Commercial Bill</div>
+        <div class="toolbar-sub">Client: Kantha Traditional Rice &amp; Millets • 3 A4 Pages</div>
+      </div>
+    </div>
+    <div class="toolbar-actions">
+      <button class="btn-print" onclick="window.print()" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        Print / Save PDF
+      </button>
+    </div>
+  </div>
+
+  <div class="sheets-wrapper">
+
+    <!-- ================= PAGE 1 ================= -->
+    <div class="sheet-page">
+      <div class="top-stripe"></div>
+
+      <!-- Header -->
+      <div class="header-container">
+        <div class="brand-area">
+          <div class="logo-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M8 7L3 12L8 17" stroke="#5EEAD4" stroke-width="2.2" stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path d="M16 7L21 12L16 17" stroke="#5EEAD4" stroke-width="2.2" stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path d="M13.5 5L10.5 19" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="brand-info">
+            <h1>Unocode Developers</h1>
+            <div class="brand-sub">Full-Stack Web Engineering, Payment Systems &amp; Cloud Solutions</div>
+            <div class="brand-meta-line">Tamil Nadu, India • bavankumar2002@gmail.com • +91 80722 24577</div>
+          </div>
+        </div>
+
+        <div class="doc-meta">
+          <span class="doc-badge">Official Quotation &amp; Bill</span>
+          <div class="doc-title">Project Commercials</div>
+          <table class="doc-meta-table">
+            <tr>
+              <td class="label">Quote / Invoice No:</td>
+              <td class="value">BK2026-001</td>
+            </tr>
+            <tr>
+              <td class="label">Billing Date:</td>
+              <td class="value">November 28, 2026</td>
+            </tr>
+            <tr>
+              <td class="label">Valid Until:</td>
+              <td class="value">December 28, 2026 (30 Days)</td>
+            </tr>
+            <tr>
+              <td class="label">Currency:</td>
+              <td class="value">INR (₹)</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- Parties Info -->
+      <div class="parties-box">
+        <div class="party-card client">
+          <h4>Billed To (Client)</h4>
+          <div class="party-name">Kantha Traditional Rice &amp; Millets</div>
+          <div class="party-details">
+            <span class="k">Brand:</span> Kantha Organics &amp; Grains Farm<br>
+            <span class="k">Project:</span> Traditional Rice, Millet &amp; Poha E-Commerce Store<br>
+            <span class="k">Address:</span> Alagar Kovil Main Road, Madurai / Thanjavur, TN - 625020<br>
+            <span class="k">Contact:</span> +91 94433 22110 • support@kanthaorganic.com<br>
+            <span class="k">Staging URL:</span> https://kantha2026.ct.ws
+          </div>
+        </div>
+
+        <div class="party-card provider">
+          <h4>Issued By (Service Provider)</h4>
+          <div class="party-name">Unocode Developers</div>
+          <div class="party-details">
+            <span class="k">Engagement:</span> Custom E-Commerce Completion &amp; Cloud Launch<br>
+            <span class="k">Tech Stack:</span> PHP 8.2, MySQL PDO, Razorpay API, Cloud cPanel/VPS<br>
+            <span class="k">Location:</span> Tamil Nadu, India<br>
+            <span class="k">Contact:</span> +91 80722 24577 • bavankumar2002@gmail.com<br>
+            <span class="k">Tax Note:</span> IT &amp; Web Engineering Services (Third-party Infra GST itemized)
+          </div>
+        </div>
+      </div>
+
+      <!-- Technical Audit Summary -->
+      <div class="audit-card">
+        <div class="audit-header">
+          <div class="audit-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5EEAD4" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+            Technical Codebase Audit &amp; Project Status
+          </div>
+          <span class="status-pill">50% Completed • Phase 2 Ready</span>
+        </div>
+        <div class="audit-progress-bar">
+          <div class="audit-progress-fill"></div>
+        </div>
+        <div class="audit-grid">
+          <div class="audit-column done">
+            <div class="audit-col-head">Phase 1 Delivered (50% Completed)</div>
+            <ul>
+              <li><strong>Architecture &amp; Database:</strong> 18 relational MySQL tables (users, orders, items,
+                variants, coupons, inventory, reviews).</li>
+              <li><strong>Storefront &amp; Catalog:</strong> Dynamic product filters, multi-weight variant pricing
+                (500g, 1kg, 5kg), and live search.</li>
+              <li><strong>Cart &amp; Checkout Flow:</strong> Dynamic session cart, coupon discount engine, delivery fee
+                logic, and address validation.</li>
+              <li><strong>Admin Operations Suite:</strong> 16 management modules (order fulfillment, stock management,
+                reviews, reports, banners).</li>
+              <li><strong>Invoice Engine:</strong> Automated HTML Tax Invoice receipt generator integrated in
+                <code>order-success.php</code>.</li>
+            </ul>
+          </div>
+          <div class="audit-column remaining">
+            <div class="audit-col-head">Phase 2 Scope (Remaining 50% to Launch)</div>
+            <ul>
+              <li><strong>Razorpay Integration:</strong> Replace mock payment flow with live Razorpay Checkout modal,
+                UPI QR, and Orders API.</li>
+              <li><strong>Webhook Security:</strong> SHA-256 HMAC signature verification for automatic payment capture
+                and refund synchronization.</li>
+              <li><strong>Transactional Notifications:</strong> SMTP automated customer order confirmation emails and
+                PDF invoice dispatch.</li>
+              <li><strong>Production Cloud Migration:</strong> Full transfer from free InfinityFree host to commercial
+                Cloud cPanel / VPS.</li>
+              <li><strong>Domain &amp; SSL:</strong> Custom domain DNS configuration
+                (<code>A</code>/<code>CNAME</code>/<code>MX</code>), HTTPS SSL certification, and security audit.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 1: Development & Service Cost -->
+      <div class="section-title">
+        <div class="section-title-left">
+          <span class="section-number">1</span>
+          <span>Development &amp; Engineering Cost (Phase 2 Completion)</span>
+        </div>
+        <span class="section-note" style="color:var(--success); font-weight:700;">Complimentary (100% Waived) • 6 Estimated Hours</span>
+      </div>
+
+      <table class="cost-table">
+        <thead>
+          <tr>
+            <th class="text-center" style="width: 6%;">Item</th>
+            <th style="width: 52%;">Deliverable &amp; Engineering Scope</th>
+            <th class="text-center" style="width: 12%;">Hours</th>
+            <th class="text-right" style="width: 14%;">Rate</th>
+            <th class="text-right" style="width: 16%;">Amount (₹)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="text-center">1.1</td>
+            <td>
+              <div class="item-title-inline">Razorpay Standard Checkout &amp; UPI Integration</div>
+              <div class="item-sub">Frontend JS checkout integration, dynamic Razorpay Order ID generation via backend
+                PHP API, supporting UPI (GPay, PhonePe, Paytm), Debit/Credit cards, and NetBanking.</div>
+            </td>
+            <td class="text-center">2 hrs</td>
+            <td class="text-right" style="color:var(--text-muted);">Waived</td>
+            <td class="text-right amount" style="color:var(--success);">₹0.00 (FREE)</td>
+          </tr>
+          <tr>
+            <td class="text-center">1.2</td>
+            <td>
+              <div class="item-title-inline">Razorpay Webhooks &amp; Payment Security Hardening</div>
+              <div class="item-sub">Webhook endpoint with SHA-256 HMAC signature verification handling payment captured,
+                failed, and refund events to eliminate order drops or tampering.</div>
+            </td>
+            <td class="text-center">1 hr</td>
+            <td class="text-right" style="color:var(--text-muted);">Waived</td>
+            <td class="text-right amount" style="color:var(--success);">₹0.00 (FREE)</td>
+          </tr>
+          <tr>
+            <td class="text-center">1.3</td>
+            <td>
+              <div class="item-title-inline">Production Server Setup, DB Migration &amp; Domain DNS</div>
+              <div class="item-sub">Migrating codebase and MySQL database from InfinityFree to commercial cloud hosting,
+                configuring PHP 8.2 extensions, DB security, DNS records, and SSL certificate.</div>
+            </td>
+            <td class="text-center">1.5 hrs</td>
+            <td class="text-right" style="color:var(--text-muted);">Waived</td>
+            <td class="text-right amount" style="color:var(--success);">₹0.00 (FREE)</td>
+          </tr>
+          <tr>
+            <td class="text-center">1.4</td>
+            <td>
+              <div class="item-title-inline">Automated Email Invoicing &amp; Notification System (SMTP)</div>
+              <div class="item-sub">PHPMailer / SMTP configuration for instant customer purchase receipts with attached
+                PDF invoice, admin order alerts, and shipping dispatch updates.</div>
+            </td>
+            <td class="text-center">1 hr</td>
+            <td class="text-right" style="color:var(--text-muted);">Waived</td>
+            <td class="text-right amount" style="color:var(--success);">₹0.00 (FREE)</td>
+          </tr>
+          <tr>
+            <td class="text-center">1.5</td>
+            <td>
+              <div class="item-title-inline">End-to-End QA, Security Audit &amp; 30-Day Warranty</div>
+              <div class="item-sub">Cross-device user journey testing (desktop &amp; mobile), SQL injection &amp; CSRF
+                security audit, asset optimization (caching &amp; WebP), plus 30 days post-launch support.</div>
+            </td>
+            <td class="text-center">0.5 hr</td>
+            <td class="text-right" style="color:var(--text-muted);">Waived</td>
+            <td class="text-right amount" style="color:var(--success);">₹0.00 (FREE)</td>
+          </tr>
+          <tr class="subtotal-row">
+            <td colspan="2" class="text-right" style="font-weight:700; color:var(--brand-navy);">Subtotal — Professional
+              Engineering &amp; Launch Services (Complimentary):</td>
+            <td class="text-center" style="font-weight:700; color:var(--brand-navy);">6 hrs</td>
+            <td class="text-right" style="color:var(--text-muted);">—</td>
+            <td class="text-right amount" style="font-size:9.2pt; color:var(--success);">₹0.00 (FREE)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="commercial-note">
+        <div>
+          <strong>Scope Continuity Note:</strong> All Phase 1 modules listed above are already engineered on staging.
+          Phase 2 engineering converts the staging store into a live, transaction-ready production platform.
+        </div>
+        <div style="white-space:nowrap; font-weight:700; color:var(--brand-accent-dark);">
+          Est. Timeline: 7–10 Working Days
+        </div>
+      </div>
+
+      <div class="page-footer">
+        <span><strong>Unocode Developers</strong> • Official Quotation &amp; Commercial Bill (BK2026-001)</span>
+        <span>Prepared for Kantha Traditional Rice &amp; Millets • <strong>Page 1 of 3</strong></span>
+      </div>
+    </div>
+
+    <!-- ================= PAGE 2 ================= -->
+    <div class="sheet-page">
+      <div class="top-stripe"></div>
+
+      <!-- Header Compact -->
+      <div class="header-container compact">
+        <div class="brand-area">
+          <div class="logo-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+              <path d="M8 7L3 12L8 17" stroke="#5EEAD4" stroke-width="2.2" stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path d="M16 7L21 12L16 17" stroke="#5EEAD4" stroke-width="2.2" stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path d="M13.5 5L10.5 19" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="brand-info">
+            <h1>Unocode Developers</h1>
+            <div class="brand-sub">Infrastructure Commercials — Domain, Cloud Hosting &amp; Payment Gateway</div>
+          </div>
+        </div>
+        <div class="doc-meta">
+          <table class="doc-meta-table">
+            <tr>
+              <td class="label">Quote No:</td>
+              <td class="value">BK2026-001</td>
+            </tr>
+            <tr>
+              <td class="label">Client:</td>
+              <td class="value">Kantha Traditional Rice &amp; Millets</td>
+            </tr>
+            <tr>
+              <td class="label">Date:</td>
+              <td class="value">November 28, 2026</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- Section 2: Domain Cost Breakdown -->
+      <div class="section-title">
+        <div class="section-title-left">
+          <span class="section-number">2</span>
+          <span>Domain Registration Cost (1 to 3 Years Options)</span>
+        </div>
+        <span class="section-note">Registered in Client's Legal Name</span>
+      </div>
+
+      <table class="cost-table">
+        <thead>
+          <tr>
+            <th style="width: 24%;">Term Duration</th>
+            <th style="width: 38%;">Recommended Domain (.com / .in)</th>
+            <th class="text-right" style="width: 13%;">Base Price</th>
+            <th class="text-right" style="width: 11%;">GST (18%)</th>
+            <th class="text-right" style="width: 14%;">Total (₹)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1 Year Registration</strong></td>
+            <td>
+              <div class="item-title-inline">kanthatraditional.com / kanthaorganics.in</div>
+              <div class="item-sub">Includes WHOIS privacy protection, full DNS management, and DNSSEC security.</div>
+            </td>
+            <td class="text-right">₹949.00</td>
+            <td class="text-right">₹170.82</td>
+            <td class="text-right amount">₹1,119.82</td>
+          </tr>
+          <tr>
+            <td><strong>2 Years Registration</strong></td>
+            <td>
+              <div class="item-title-inline">2-Year Multi-Year Lock-in</div>
+              <div class="item-sub">Guarantees brand ownership and shields against Year 2 registrar renewal hikes.</div>
+            </td>
+            <td class="text-right">₹2,099.00</td>
+            <td class="text-right">₹377.82</td>
+            <td class="text-right amount">₹2,476.82</td>
+          </tr>
+          <tr style="background: var(--brand-accent-soft);">
+            <td><strong>3 Years Registration</strong><span class="badge-rec">Recommended</span></td>
+            <td>
+              <div class="item-title-inline">3-Year Long-Term Brand Lease</div>
+              <div class="item-sub">Stronger Google trust/SEO signal, zero annual renewal risk, and long-term rate lock.
+              </div>
+            </td>
+            <td class="text-right">₹3,199.00</td>
+            <td class="text-right">₹575.82</td>
+            <td class="text-right amount" style="color:var(--brand-accent-dark);">₹3,774.82</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Section 3: Web Hosting Breakdown -->
+      <div class="section-title">
+        <div class="section-title-left">
+          <span class="section-number">3</span>
+          <span>Deluxe cPanel Web Hosting Plan (1 to 3 Years Options)</span>
+        </div>
+        <span class="section-note">Regular Rate ₹849/mo • All prices inclusive of 18% GST</span>
+      </div>
+
+      <div class="comparison-grid">
+        <!-- 1 Year -->
+        <div class="plan-card">
+          <div>
+            <div class="plan-name">Deluxe — 1-Year Term</div>
+            <div class="plan-price">₹7,065.84 <span>incl. GST</span></div>
+            <div class="plan-rate-sub">₹499/mo (₹5,988 base + ₹1,077.84 GST) • Save 41%</div>
+            <ul class="plan-features">
+              <li>Up to 10 websites hosted</li>
+              <li>50 GB NVMe SSD Storage</li>
+              <li>cPanel Control Panel &amp; Node.js</li>
+              <li>Free Business Email &amp; Unlimited SSL</li>
+              <li>Free 1st-year domain* (eligible promo)</li>
+              <li>30-day money-back guarantee</li>
+            </ul>
+          </div>
+          <div class="plan-term-pill">12 Months Term • 41% Off ₹849 List</div>
+        </div>
+
+        <!-- 2 Years -->
+        <div class="plan-card">
+          <div>
+            <div class="plan-name">Deluxe — 2-Years Term</div>
+            <div class="plan-price">₹12,149.28 <span>incl. GST</span></div>
+            <div class="plan-rate-sub">₹429/mo (₹10,296 base + ₹1,853.28 GST) • Save 49%</div>
+            <ul class="plan-features">
+              <li>Up to 10 websites hosted</li>
+              <li>50 GB NVMe SSD Storage</li>
+              <li>cPanel Control Panel &amp; Node.js</li>
+              <li>Free Business Email &amp; Unlimited SSL</li>
+              <li>Free 1st-year domain* (eligible promo)</li>
+              <li>Saves ₹1,982.40 vs. 1-Year rate</li>
+            </ul>
+          </div>
+          <div class="plan-term-pill">24 Months Term • 49% Off ₹849 List</div>
+        </div>
+
+        <!-- 3 Years -->
+        <div class="plan-card highlight">
+          <span class="plan-tag">Save 61%</span>
+          <div>
+            <div class="plan-name">Deluxe — 3-Years Term</div>
+            <div class="plan-price">₹13,975.92 <span>incl. GST</span></div>
+            <div class="plan-rate-sub">₹329/mo (₹11,844 base + ₹2,131.92 GST) • Save 61%</div>
+            <ul class="plan-features">
+              <li><strong>Up to 10 websites • 50 GB NVMe Storage</strong></li>
+              <li>cPanel Control Panel &amp; Node.js Support</li>
+              <li>Free Business Email &amp; Unlimited SSL</li>
+              <li>Free 1st-year domain* &amp; 30-day guarantee</li>
+              <li>Lowest rate (₹329/mo vs ₹849/mo regular)</li>
+              <li>Saves ₹7,221.60 vs. 1-Year rate</li>
+            </ul>
+          </div>
+          <div class="plan-term-pill">36 Months Term • 61% Off (Best ROI)</div>
+        </div>
+      </div>
+
+      <!-- Section 4: Razorpay Service Breakdown -->
+      <div class="section-title">
+        <div class="section-title-left">
+          <span class="section-number">4</span>
+          <span>Razorpay Payment Gateway Service &amp; Merchant Commercials</span>
+        </div>
+        <span class="section-note">Direct Settlement to Client Bank</span>
+      </div>
+
+      <table class="cost-table" style="margin-bottom: 6px;">
+        <thead>
+          <tr>
+            <th style="width: 31%;">Razorpay Service Parameter</th>
+            <th style="width: 24%;">Platform Fee / Rate</th>
+            <th style="width: 45%;">Merchant Terms &amp; Settlement Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Account Setup &amp; Merchant Onboarding</strong></td>
+            <td><strong style="color:var(--brand-navy);">₹1,500.00 (One-Time)</strong></td>
+            <td class="item-sub">Assisted business KYC verification, merchant onboarding &amp; live API setup (PAN/GST, Bank Account, Cancelled Cheque).</td>
+          </tr>
+          <tr>
+            <td><strong>Annual Maintenance Charge (AMC)</strong></td>
+            <td><strong style="color:var(--brand-navy);">₹1,500.00 / year</strong></td>
+            <td class="item-sub">Annual payment gateway maintenance, webhook health monitoring, and merchant settlement support.</td>
+          </tr>
+          <tr>
+            <td><strong>Domestic UPI &amp; RuPay Debit Cards</strong></td>
+            <td><strong>0.0% MDR (Standard)</strong></td>
+            <td class="item-sub">Per RBI/NPCI guidelines (subject to Razorpay account tier); T+2 bank settlement.</td>
+          </tr>
+          <tr>
+            <td><strong>Credit/Debit Cards, NetBanking &amp; Wallets</strong></td>
+            <td><strong>2.0% + 18% GST / txn</strong></td>
+            <td class="item-sub">Applied only on successful customer transactions; auto-deducted prior to payout.</td>
+          </tr>
+          <tr>
+            <td><strong>API Integration &amp; Webhook Setup</strong></td>
+            <td><strong>Included in Phase 2</strong></td>
+            <td class="item-sub">Fully covered under Section 1 Engineering Deliverables (Items 1.1 &amp; 1.2).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="page-footer">
+        <span><strong>Unocode Developers</strong> • Official Quotation &amp; Commercial Bill (BK2026-001)</span>
+        <span>Prepared for Kantha Traditional Rice &amp; Millets • <strong>Page 2 of 3</strong></span>
+      </div>
+    </div>
+
+    <!-- ================= PAGE 3 ================= -->
+    <div class="sheet-page">
+      <div class="top-stripe"></div>
+
+      <!-- Header Compact -->
+      <div class="header-container compact">
+        <div class="brand-area">
+          <div class="logo-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+              <path d="M8 7L3 12L8 17" stroke="#5EEAD4" stroke-width="2.2" stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path d="M16 7L21 12L16 17" stroke="#5EEAD4" stroke-width="2.2" stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path d="M13.5 5L10.5 19" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="brand-info">
+            <h1>Unocode Developers</h1>
+            <div class="brand-sub">Consolidated Package Summary, Payment Schedule &amp; Acceptance</div>
+          </div>
+        </div>
+        <div class="doc-meta">
+          <table class="doc-meta-table">
+            <tr>
+              <td class="label">Quote No:</td>
+              <td class="value">BK2026-001</td>
+            </tr>
+            <tr>
+              <td class="label">Client:</td>
+              <td class="value">Kantha Traditional Rice &amp; Millets</td>
+            </tr>
+            <tr>
+              <td class="label">Date:</td>
+              <td class="value">November 28, 2026</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- Section 5: Consolidated Total Package Options -->
+      <div class="section-title">
+        <div class="section-title-left">
+          <span class="section-number">5</span>
+          <span>Consolidated Project Investment Packages (All-Inclusive)</span>
+        </div>
+        <span class="section-note">Select 1, 2, or 3-Year Infrastructure Term</span>
+      </div>
+
+      <table class="package-summary-table">
+        <thead>
+          <tr>
+            <th style="width: 37%;">Commercial Component</th>
+            <th class="text-right" style="width: 20%;">Option A: 1-Year</th>
+            <th class="text-right" style="width: 20%;">Option B: 2-Years</th>
+            <th class="text-right" style="width: 23%;">Option C: 3-Years (Best)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <strong>Phase 2 Development &amp; Launch Services</strong><br>
+              <span style="font-size:6.8pt;color:var(--text-muted);">Razorpay API, Webhooks, Cloud Migration, SMTP, QA
+                &amp; Warranty</span>
+            </td>
+            <td class="text-right" style="color:var(--success); font-weight:700;">₹0.00 (FREE)</td>
+            <td class="text-right" style="color:var(--success); font-weight:700;">₹0.00 (FREE)</td>
+            <td class="text-right" style="color:var(--success); font-weight:700;">₹0.00 (FREE)</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Custom Domain Name (.com / .in)</strong><br>
+              <span style="font-size:6.8pt;color:var(--text-muted);">Includes WHOIS Privacy, DNS &amp; 18% GST</span>
+            </td>
+            <td class="text-right">₹1,119.82 <span style="font-size:6.6pt;color:var(--text-muted);">(1 Yr)</span></td>
+            <td class="text-right">₹2,476.82 <span style="font-size:6.6pt;color:var(--text-muted);">(2 Yrs)</span></td>
+            <td class="text-right"><strong>₹3,774.82</strong> <span style="font-size:6.6pt;color:var(--text-muted);">(3
+                Yrs)</span></td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Deluxe Web Hosting (50 GB NVMe, cPanel &amp; SSL)</strong><br>
+              <span style="font-size:6.8pt;color:var(--text-muted);">10 Websites, Node.js, Free Email &amp; 18% GST</span>
+            </td>
+            <td class="text-right">₹7,065.84 <span style="font-size:6.6pt;color:var(--text-muted);">(12 Mos)</span></td>
+            <td class="text-right">₹12,149.28 <span style="font-size:6.6pt;color:var(--text-muted);">(24 Mos)</span></td>
+            <td class="text-right"><strong>₹13,975.92</strong> <span style="font-size:6.6pt;color:var(--text-muted);">(36
+                Mos)</span></td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Razorpay Account Setup &amp; Onboarding</strong><br>
+              <span style="font-size:6.8pt;color:var(--text-muted);">One-time KYC onboarding &amp; merchant activation</span>
+            </td>
+            <td class="text-right">₹1,500.00</td>
+            <td class="text-right">₹1,500.00</td>
+            <td class="text-right"><strong>₹1,500.00</strong></td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Razorpay Annual Maintenance (AMC)</strong><br>
+              <span style="font-size:6.8pt;color:var(--text-muted);">Gateway maintenance &amp; monitoring (₹1,500/yr)</span>
+            </td>
+            <td class="text-right">₹1,500.00 <span style="font-size:6.6pt;color:var(--text-muted);">(1 Yr)</span></td>
+            <td class="text-right">₹3,000.00 <span style="font-size:6.6pt;color:var(--text-muted);">(2 Yrs)</span></td>
+            <td class="text-right"><strong>₹4,500.00</strong> <span style="font-size:6.6pt;color:var(--text-muted);">(3 Yrs)</span></td>
+          </tr>
+          <tr class="total-row">
+            <td>Total Project Investment (All-Inclusive)</td>
+            <td class="text-right">₹11,185.66</td>
+            <td class="text-right">₹19,126.10</td>
+            <td class="text-right">₹23,750.74</td>
+          </tr>
+          <tr class="savings-row">
+            <td>Hosting Savings vs. 1-Year Rate (₹7,065.84/yr)</td>
+            <td class="text-right">Standard Baseline</td>
+            <td class="text-right">Saves ₹1,982.40 (49% Off List)</td>
+            <td class="text-right">Saves ₹7,221.60 (61% Off List)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Section 6: Milestone Schedule -->
+      <div class="section-title">
+        <div class="section-title-left">
+          <span class="section-number">6</span>
+          <span>Milestone Payment Schedule (40% / 40% / 20%)</span>
+        </div>
+        <span class="section-note">Exact Split by Selected Package</span>
+      </div>
+
+      <table class="milestone-table">
+        <thead>
+          <tr>
+            <th style="width: 43%;">Payment Milestone &amp; Trigger</th>
+            <th class="text-right" style="width: 19%;">Option A (1-Yr)</th>
+            <th class="text-right" style="width: 19%;">Option B (2-Yr)</th>
+            <th class="text-right" style="width: 19%;">Option C (3-Yr)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Milestone 1 (40% Upfront):</strong> Cloud server provisioning, domain registration &amp;
+              Razorpay kickoff</td>
+            <td class="text-right">₹4,474.26</td>
+            <td class="text-right">₹7,650.44</td>
+            <td class="text-right"><strong>₹9,500.30</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Milestone 2 (40% Staging Demo):</strong> Sandbox payment verification, SMTP emails &amp; DB
+              migration</td>
+            <td class="text-right">₹4,474.26</td>
+            <td class="text-right">₹7,650.44</td>
+            <td class="text-right"><strong>₹9,500.30</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Milestone 3 (20% Final Go-Live):</strong> Live DNS cutover, production transaction test &amp;
+              admin handover</td>
+            <td class="text-right">₹2,237.14</td>
+            <td class="text-right">₹3,825.22</td>
+            <td class="text-right"><strong>₹4,750.14</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Terms & Bank Details -->
+      <div class="terms-grid">
+        <div class="terms-card">
+          <h5>Commercial Terms &amp; Deliverables Warranty</h5>
+          <ul>
+            <li><strong>Ownership:</strong> Domain, hosting credentials, source code, and Razorpay merchant account
+              remain 100% owned by Kantha Traditional Rice &amp; Millets.</li>
+            <li><strong>Timeline:</strong> Estimated 7–10 business days from Milestone 1 clearance and Razorpay KYC
+              document submission.</li>
+            <li><strong>Warranty:</strong> 30 days complimentary post-launch bug fixing, checkout monitoring, and
+              administrative support.</li>
+            <li><strong>Validity:</strong> Quotation pricing is valid for 30 calendar days from November 28, 2026.</li>
+          </ul>
+        </div>
+
+        <div class="bank-box">
+          <h5>Remittance / Direct Bank &amp; UPI Details</h5>
+          <table class="bank-table">
+            <tr>
+              <td class="label">Beneficiary Name:</td>
+              <td class="val">Unocode Developers</td>
+            </tr>
+            <tr>
+              <td class="label">Bank Name:</td>
+              <td class="val">HDFC Bank Ltd</td>
+            </tr>
+            <tr>
+              <td class="label">Account Number:</td>
+              <td class="val">5020 0081 2948 11</td>
+            </tr>
+            <tr>
+              <td class="label">IFSC Code:</td>
+              <td class="val">HDFC0001248</td>
+            </tr>
+            <tr>
+              <td class="label">Account Type:</td>
+              <td class="val">Current Account</td>
+            </tr>
+            <tr>
+              <td class="label">UPI ID / GPay:</td>
+              <td class="val">bavankumar2002@okaxis</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- Signatures -->
+      <div class="signature-container">
+        <div class="sig-block">
+          <div class="sig-space"></div>
+          <div class="sig-name">Unocode Developers</div>
+          <div class="sig-title">Authorized Engineering Signatory • Date: ______________</div>
+        </div>
+        <div class="sig-block">
+          <div class="sig-space"></div>
+          <div class="sig-name">Kantha Traditional Rice &amp; Millets</div>
+          <div class="sig-title">Client Approval &amp; Acceptance • Date: ______________</div>
+        </div>
+      </div>
+
+      <div class="page-footer">
+        <span><strong>Unocode Developers</strong> • Official Quotation &amp; Commercial Bill (BK2026-001)</span>
+        <span>Prepared for Kantha Traditional Rice &amp; Millets • <strong>Page 3 of 3</strong></span>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+
+</html>
